@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skribë · Social Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Jost:wght@700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{ --topbar-h:64px; --ease:cubic-bezier(.22,1,.36,1); }
+  html,body{height:100%}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#F5F1EA;color:#111318;transition:background .55s var(--ease);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body[data-active="scriptr"]{background:#F5F1EA}
+  body[data-active="peptribe"]{background:#FAFAFA}
+  body[data-active="klabo"]{background:#FFF9F0}
+
+  .topbar{position:sticky;top:0;z-index:60;height:var(--topbar-h);display:flex;align-items:center;gap:16px;padding:0 22px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(0,0,0,.08);transition:background .55s var(--ease),border-color .55s var(--ease)}
+  body[data-active="klabo"] .topbar{background:rgba(255,249,240,.86);border-bottom:3px solid #0A0A0A}
+  .tb-mark{display:flex;align-items:center;gap:11px;white-space:nowrap}
+  .tb-dot{width:9px;height:9px;border-radius:50%;background:#3CC5C5;box-shadow:0 0 12px rgba(60,197,197,.7);transition:background .4s,box-shadow .4s}
+  body[data-active="peptribe"] .tb-dot{background:#FB0381;box-shadow:0 0 12px rgba(251,3,129,.55)}
+  body[data-active="klabo"] .tb-dot{background:#FF2E93;box-shadow:none}
+  .tb-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#5a5a5a}
+  .tb-label b{color:#0A0A0A;font-weight:500}
+  .tabs{display:flex;gap:6px;margin-left:auto}
+  .tab{font-family:'Inter',sans-serif;font-weight:700;font-size:13px;letter-spacing:.01em;color:#6a6a6a;background:transparent;border:1px solid transparent;border-radius:999px;padding:9px 18px;cursor:pointer;transition:all .25s var(--ease);white-space:nowrap}
+  .tab:hover{color:#0A0A0A}
+  .tab[aria-selected="true"]{font-weight:800}
+  body[data-active="scriptr"]  .tab[aria-selected="true"]{background:#3CC5C5;color:#06302F;box-shadow:0 4px 18px rgba(60,197,197,.4)}
+  body[data-active="peptribe"] .tab[aria-selected="true"]{background:#FB0381;color:#fff;box-shadow:0 4px 18px rgba(251,3,129,.35)}
+  body[data-active="klabo"]    .tab[aria-selected="true"]{background:#FF2E93;color:#fff;border:2px solid #0A0A0A;box-shadow:3px 3px 0 #0A0A0A}
+
+  .panel{display:none;min-height:calc(100vh - var(--topbar-h));padding:clamp(34px,7vw,82px) 22px 96px;flex-direction:column;align-items:center;text-align:center}
+  .panel.active{display:flex;animation:rise .6s var(--ease)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.2em;margin-bottom:26px}
+  .logo-wrap{margin-bottom:24px;display:flex;justify-content:center;align-items:center}
+  .headline{margin:0 auto 14px;max-width:820px;line-height:1.06}
+  .subline{font-size:15.5px;line-height:1.6;max-width:560px;margin:0 auto 46px}
+
+  .grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;max-width:880px}
+  .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:13px;width:150px;padding:22px 14px 18px;text-decoration:none;border-radius:18px;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease)}
+  .tile{width:60px;height:60px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:filter .3s,opacity .3s}
+  .tile svg{width:60px;height:60px;display:block}
+  .plat{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;opacity:.7}
+  .handle{font-size:13px;font-weight:600;letter-spacing:.01em;word-break:break-word;line-height:1.3}
+  .meta{display:flex;flex-direction:column;gap:3px;align-items:center}
+  .card.dev{cursor:default}
+  .card.dev .tile{filter:grayscale(1);opacity:.4}
+  .badge{font-family:'JetBrains Mono',monospace;font-size:8.5px;font-weight:500;text-transform:uppercase;letter-spacing:.13em;padding:4px 9px;border-radius:999px;margin-top:1px}
+
+  /* ---- BOTTOM: gate (left) + folder (right) ---- */
+  .bottom{margin-top:60px;display:flex;gap:26px;align-items:stretch;justify-content:center;flex-wrap:wrap;width:100%}
+  .access{width:100%;max-width:360px;border-radius:20px;padding:24px 22px 22px;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);text-align:left}
+  .access .lk{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+  .access .lk svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:2;opacity:.85}
+  .access .lk span{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+  .pwfield{display:flex;align-items:center;gap:6px;border-radius:13px;padding:3px 6px 3px 15px}
+  .pwfield input{flex:1;min-width:0;border:0;background:transparent;outline:0;font-family:inherit;font-size:15px;color:inherit;padding:13px 0;letter-spacing:.02em}
+  .eyebtn{background:none;border:0;cursor:pointer;padding:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;color:inherit;opacity:.65;transition:opacity .2s}
+  .eyebtn:hover{opacity:1}
+  .eyebtn svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2}
+  .eyebtn .ic-on{display:none}
+  .eyebtn.show .ic-on{display:block}.eyebtn.show .ic-off{display:none}
+  .loginbtn{width:100%;margin-top:14px;border:0;border-radius:13px;padding:15px;font-family:inherit;font-weight:800;font-size:15px;letter-spacing:.01em;cursor:pointer;color:#fff;transition:transform .2s var(--ease),box-shadow .2s var(--ease),filter .2s}
+  .loginbtn:hover{filter:brightness(1.05)}.loginbtn:active{transform:scale(.99)}
+  .err{font-size:12px;font-weight:600;color:#e0245e;margin-top:10px;display:none}
+  .access.bad .err{display:block}
+  .access.bad{animation:shake .4s}
+  @keyframes shake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(4px)}50%{transform:translateX(-6px)}}
+
+  /* folder card */
+  .folder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:inherit;padding:18px 22px;border-radius:20px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease)}
+  .folder-svg{width:152px;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.14));transition:transform .3s var(--ease)}
+  .folder:hover .folder-svg{transform:translateY(-5px) rotate(-1deg)}
+  .folder-cap{text-align:center;line-height:1.3}
+  .folder-cap b{display:block;font-size:14px;font-weight:700}
+  .folder-cap small{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+
+  .vault{display:none;margin-top:40px;width:100%;max-width:580px;text-align:left}
+  .vault.open{display:block;animation:rise .5s var(--ease)}
+  .vault .vhead{display:flex;align-items:center;margin-bottom:6px;gap:8px}
+  .vault .vhead h3{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin-right:auto}
+  .vexport{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:6px 11px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;opacity:.65;transition:opacity .2s}
+  .vexport:hover{opacity:1}
+  .vault .vnote{font-size:12px;opacity:.65;margin-bottom:18px}
+  .relock{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;cursor:pointer;color:inherit;opacity:.6;padding:4px 6px}
+  .relock:hover{opacity:1}
+  .pwrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;margin-bottom:10px}
+  .pwrow .rico{width:36px;height:36px;border-radius:10px;overflow:hidden;flex-shrink:0}
+  .pwrow .rico svg{width:36px;height:36px;display:block}
+  .pwrow .rinfo{width:150px;flex-shrink:0;min-width:0}
+  .pwrow .rname{font-weight:700;font-size:13px;line-height:1.2}
+  .pwrow .rsub{font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.65;margin-top:2px;word-break:break-word;line-height:1.3}
+  .pwrow .pwbox{flex:1;min-width:170px;display:flex;align-items:center;gap:4px;border-radius:10px;padding:2px 6px 2px 12px}
+  .pwrow .pwbox input{flex:1;min-width:0;border:0;background:transparent;outline:0;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:inherit;padding:11px 0;letter-spacing:.04em}
+  .pwrow .pwbox input::placeholder{opacity:.5;letter-spacing:.02em}
+  .pwnote{flex:1;min-width:170px;display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.35;padding:10px 12px;border-radius:10px;color:#7a7a7a;background:#fafafa;border:1px dashed #e2e2e2}
+  .pwnote svg{width:15px;height:15px;flex-shrink:0;display:block;fill:none;stroke:currentColor;stroke-width:2;opacity:.75}
+  #p-klabo .pwnote{background:#FFF9F0;border:2px dashed #0A0A0A;color:#5a5a5a;border-radius:9px}
+
+  /* ===== SCRIPTR ===== */
+  #p-scriptr{color:#111318;background:radial-gradient(900px 480px at 50% -10%, rgba(60,197,197,.10), transparent 60%),radial-gradient(680px 420px at 88% 14%, rgba(60,197,197,.06), transparent 60%)}
+  #p-scriptr .eyebrow{color:#0C8B8B}
+  #p-scriptr .logo-wrap{background:#111318;padding:16px 26px;border-radius:18px;box-shadow:0 10px 30px rgba(17,19,24,.18)}
+  #p-scriptr .logo-wrap svg{height:46px;width:auto}
+  #p-scriptr .headline{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(28px,4.6vw,46px);color:#111318}
+  #p-scriptr .headline em{font-style:italic;color:#0E8F8F;font-weight:800}
+  #p-scriptr .subline{color:#4B5159}
+  #p-scriptr .card{background:#fff;border:1px solid rgba(17,19,24,.10);box-shadow:0 8px 24px rgba(17,19,24,.07)}
+  #p-scriptr .plat{color:#5f7a7a}#p-scriptr .handle{color:#111318}
+  #p-scriptr .card[href]:hover{transform:translateY(-6px);border-color:#3CC5C5;box-shadow:0 18px 38px rgba(60,197,197,.22)}
+  #p-scriptr .card.dev{border-style:dashed;border-color:rgba(17,19,24,.20);background:#fbfaf7;box-shadow:none}
+  #p-scriptr .card.dev .handle{color:#9aa0a0}
+  #p-scriptr .badge{background:rgba(60,197,197,.14);color:#0C7E7E;border:1px solid rgba(60,197,197,.5)}
+  #p-scriptr .foot{color:#8a8f8f}
+  #p-scriptr .access{background:rgba(255,255,255,.5);border:1px solid rgba(17,19,24,.12);box-shadow:0 12px 40px rgba(17,19,24,.10)}
+  #p-scriptr .pwfield{border:1px solid rgba(17,19,24,.18);background:#fff}
+  #p-scriptr .pwfield:focus-within{border-color:#3CC5C5;box-shadow:0 0 0 3px rgba(60,197,197,.18)}
+  #p-scriptr .loginbtn{background:linear-gradient(135deg,#3CC5C5,#5CE0D8);color:#06302F;box-shadow:0 8px 22px rgba(60,197,197,.38)}
+  #p-scriptr .folder{background:rgba(255,255,255,.45);border:1px solid rgba(17,19,24,.10)}
+  #p-scriptr .folder:hover{background:#fff;box-shadow:0 14px 36px rgba(17,19,24,.12)}
+  #p-scriptr .folder-cap small{color:#0C8B8B;opacity:.9}
+  #p-scriptr .pwrow{background:#fff;border:1px solid rgba(17,19,24,.10)}
+  #p-scriptr .pwrow .pwbox{border:1px solid rgba(17,19,24,.14);background:#fbfbfa}
+  #p-scriptr .pwrow .pwbox:focus-within{border-color:#3CC5C5}
+
+  /* ===== PEPTRIBE ===== */
+  #p-peptribe{color:#0A0A0A;font-family:'Geist','Inter',sans-serif;background:radial-gradient(820px 460px at 50% -12%, rgba(251,3,129,.07), transparent 60%)}
+  #p-peptribe .eyebrow{color:#FB0381;font-family:'Geist',monospace}
+  #p-peptribe .logo-wrap svg{height:92px;width:auto}
+  #p-peptribe .headline{font-family:'Manrope',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(30px,5.2vw,52px);color:#0A0A0A}
+  #p-peptribe .headline u{text-decoration:none;color:#FB0381}
+  #p-peptribe .subline{color:#6B6B6B}
+  #p-peptribe .card{background:#fff;border:1px solid #E6E6E6;box-shadow:0 8px 24px rgba(10,10,10,.06)}
+  #p-peptribe .plat{color:#FB0381}#p-peptribe .handle{color:#1a1a1a}
+  #p-peptribe .card[href]:hover{transform:translateY(-6px);border-color:#FB0381;box-shadow:0 18px 38px rgba(251,3,129,.18)}
+  #p-peptribe .foot{color:#6B6B6B}
+  #p-peptribe .access{background:rgba(255,255,255,.55);border:1px solid #E6E6E6;box-shadow:0 12px 40px rgba(10,10,10,.08)}
+  #p-peptribe .pwfield{border:1px solid #E0E0E0;background:#fff}
+  #p-peptribe .pwfield:focus-within{border-color:#FB0381;box-shadow:0 0 0 3px rgba(251,3,129,.15)}
+  #p-peptribe .loginbtn{background:linear-gradient(135deg,#FB0381,#FE009C);box-shadow:0 8px 22px rgba(251,3,129,.34)}
+  #p-peptribe .folder{background:rgba(255,255,255,.5);border:1px solid #E6E6E6}
+  #p-peptribe .folder:hover{background:#fff;box-shadow:0 14px 36px rgba(251,3,129,.14)}
+  #p-peptribe .folder-cap small{color:#FB0381;opacity:.9}
+  #p-peptribe .pwrow{background:#fff;border:1px solid #E6E6E6}
+  #p-peptribe .pwrow .pwbox{border:1px solid #E6E6E6;background:#fbfbfb}
+  #p-peptribe .pwrow .pwbox:focus-within{border-color:#FB0381}
+
+  /* ===== KLABO ===== */
+  #p-klabo{color:#0A0A0A}
+  #p-klabo .eyebrow{color:#FF2E93}
+  #p-klabo .logo-wrap{gap:16px}
+  #p-klabo .klabo-lockup{display:inline-flex;align-items:center;gap:16px}
+  #p-klabo .klabo-lockup .kmark{width:62px;height:62px;transform:rotate(-2deg);filter:drop-shadow(0 5px 0 #0A0A0A)}
+  #p-klabo .klabo-lockup .kmark svg{width:62px;height:62px;display:block}
+  #p-klabo .klabo-lockup .kword{font-family:'Jost',sans-serif;font-weight:700;font-size:40px;text-transform:uppercase;letter-spacing:.02em;color:#0A0A0A}
+  #p-klabo .headline{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-.04em;font-size:clamp(28px,4.8vw,46px);color:#0A0A0A}
+  #p-klabo .headline .hi{color:#FF2E93}
+  #p-klabo .subline{color:#4a4a4a}
+  #p-klabo .card{background:#fff;border:3px solid #0A0A0A;border-radius:14px;box-shadow:7px 7px 0 #0A0A0A}
+  #p-klabo .card:nth-child(odd){transform:rotate(-1.5deg)}#p-klabo .card:nth-child(even){transform:rotate(1.5deg)}
+  #p-klabo .tile{box-shadow:none}
+  #p-klabo .plat{color:#7a7a7a}#p-klabo .handle{color:#0A0A0A}
+  #p-klabo .card[href]:hover{transform:translate(-2px,-2px) rotate(0deg);box-shadow:11px 11px 0 #0A0A0A}
+  #p-klabo .card.dev{background:#FFF9F0;border-style:dashed;box-shadow:4px 4px 0 rgba(10,10,10,.35)}
+  #p-klabo .card.dev .handle{color:#8a8a8a}
+  #p-klabo .badge{background:#FFD3E5;color:#b11464;border:2px solid #0A0A0A}
+  #p-klabo .foot{color:#6a6a6a}
+  #p-klabo .access{background:#fff;border:3px solid #0A0A0A;border-radius:16px;box-shadow:7px 7px 0 #0A0A0A}
+  #p-klabo .pwfield{border:2px solid #0A0A0A;background:#fff;border-radius:11px}
+  #p-klabo .loginbtn{background:#FF2E93;color:#fff;border:3px solid #0A0A0A;box-shadow:4px 4px 0 #0A0A0A}
+  #p-klabo .loginbtn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #0A0A0A;filter:none}
+  #p-klabo .folder{background:#fff;border:3px solid #0A0A0A;border-radius:16px;box-shadow:7px 7px 0 #0A0A0A}
+  #p-klabo .folder:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #0A0A0A}
+  #p-klabo .folder-svg{filter:none}
+  #p-klabo .folder-cap small{color:#b11464;opacity:.9}
+  #p-klabo .pwrow{background:#fff;border:3px solid #0A0A0A;box-shadow:5px 5px 0 #0A0A0A;border-radius:14px}
+  #p-klabo .pwrow .pwbox{border:2px solid #0A0A0A;background:#FFF9F0;border-radius:9px}
+
+  .foot{margin-top:56px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}.card[href]:hover{transform:none}#p-klabo .card:nth-child(odd),#p-klabo .card:nth-child(even){transform:none}}
+  @media (max-width:540px){.topbar{gap:8px;padding:0 12px}.tb-label{display:none}.tab{padding:8px 13px;font-size:12px}.card{width:132px}#p-peptribe .logo-wrap svg{height:72px}.pwrow .rinfo{width:100%}}
+</style>
+</head>
+<body data-active="scriptr">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+  <symbol id="g-facebook" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1877F2"/><path fill="#fff" d="M40.3 33.4l.9-6h-5.7v-3.9c0-1.6.8-3.2 3.4-3.2h2.6v-5.1s-2.4-.4-4.6-.4c-4.7 0-7.8 2.8-7.8 8v4.6h-5.2v6h5.2V48h6.4V33.4z"/></symbol>
+  <symbol id="g-instagram" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="url(#ig)"/><rect x="17" y="17" width="30" height="30" rx="9" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="32" cy="32" r="7.6" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="41.6" cy="22.4" r="2.4" fill="#fff"/></symbol>
+  <symbol id="g-tiktok" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#000"/><path fill="#25F4EE" d="M44.7 16.2c-1.9-1.3-3.3-3.3-3.7-5.7h-6.5v25.9c0 3-2.5 5.4-5.5 5.4a5.5 5.5 0 0 1-5.1-7.6 5.5 5.5 0 0 1 7.2-3v-6.6a12 12 0 0 0-1.6-.1c-6.6 0-12 5.4-12 12s5.4 12 12 12 12-5.4 12-12V23a16 16 0 0 0 9.3 3v-6.4c-2.3 0-4.5-.7-6.3-2v-1.4z" transform="translate(-1.7,-1.5)"/><path fill="#FE2C55" d="M44.7 16.2c-1.9-1.3-3.3-3.3-3.7-5.7h-6.5v25.9c0 3-2.5 5.4-5.5 5.4a5.5 5.5 0 0 1-5.1-7.6 5.5 5.5 0 0 1 7.2-3v-6.6a12 12 0 0 0-1.6-.1c-6.6 0-12 5.4-12 12s5.4 12 12 12 12-5.4 12-12V23a16 16 0 0 0 9.3 3v-6.4c-2.3 0-4.5-.7-6.3-2v-1.4z" transform="translate(1.7,1.5)"/><path fill="#fff" d="M44.7 16.2c-1.9-1.3-3.3-3.3-3.7-5.7h-6.5v25.9c0 3-2.5 5.4-5.5 5.4a5.5 5.5 0 0 1-5.1-7.6 5.5 5.5 0 0 1 7.2-3v-6.6a12 12 0 0 0-1.6-.1c-6.6 0-12 5.4-12 12s5.4 12 12 12 12-5.4 12-12V23a16 16 0 0 0 9.3 3v-6.4c-2.3 0-4.5-.7-6.3-2v-1.4z"/></symbol>
+  <symbol id="g-youtube" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#FF0000"/><path fill="#fff" d="M27 23.5l15 8.5-15 8.5z"/></symbol>
+  <symbol id="g-x" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#000"/><path fill="#fff" d="M37.8 18h4.9L32 30.5 44.5 47h-9.7l-7.1-9.3L19.4 47h-4.9l11.4-13.1L13 18h9.9l6.4 8.5L37.8 18zm-1.7 26.1h2.7L21 20.7h-2.9l18 23.4z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.6 12S5.3 5 12 5s10.4 7 10.4 7-3.7 7-10.4 7S1.6 12 1.6 12z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.3A11 11 0 0 1 12 5c6.7 0 10.4 7 10.4 7a17 17 0 0 1-3.4 4.1M6.4 7.7A16.9 16.9 0 0 0 1.6 12S5.3 19 12 19a11 11 0 0 0 4.1-.8"/><path d="M9.7 9.8A3.3 3.3 0 0 0 14.2 14.3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="10.5" x2="12" y2="16.5"/><line x1="12" y1="7.6" x2="12" y2="8.4"/></symbol>
+  <symbol id="lg-scriptr" viewBox="0 0 939.2 307.3">
+<g fill="#ffffff">
+<path d="M320.6,194.1c10.4,0,15.1-3.9,15.1-9.9s-4.1-8.4-17.5-13l-12.1-4.1c-15.6-5.2-23.6-14.5-23.6-29.8s17.3-31.3,37.4-31.3,29,5,37.6,11.2l-11.9,18.4c-6.1-4.5-14.9-8.9-24.4-8.9s-13.6,3.5-13.6,8.4,3.5,8.2,15.1,11.9l7.3,2.4c23.1,7.6,31.3,15.8,31.3,30.9s-15.8,34.6-41.5,34.6-33.9-6.5-42.4-16.2l11.2-18.8c12.3,9.5,22.9,14.3,31.8,14.3Z"/>
+<path d="M426.2,214.9c-28.5,0-54.9-19.7-54.9-53.8s27.2-55.1,55.3-55.1,36.7,10.6,39.5,13.4l-7.6,20.7c-3.2-3-12.5-11-28.7-11s-29.6,11.5-29.6,30.7,13.2,31.8,31.1,31.8,27.9-11,27.9-11l7.8,20.3c-2.2,1.9-13,14-40.8,14Z"/>
+<path d="M509.4,107.9l-.4,16.9h.6c4.1-11.2,14.5-18.8,25.7-18.8s11,1.9,11,1.9l-1.9,24h-1.3c-3-.9-7.8-1.3-11.5-1.3-8.2,0-14.7,3.4-18.4,10.2-2.8,5.1-3.9,12.3-3.9,20.3v51.4h-27.4v-104.6h27.4Z"/>
+<path d="M574.7,60.6c9.7,0,16.6,6.5,16.6,15.3s-6.9,15.3-16.6,15.3-16.6-6.3-16.6-15.3,6.9-15.3,16.6-15.3ZM588.5,107.9v104.6h-27.7v-104.6h27.7Z"/>
+<path d="M636.7,107.9l-.4,15.3c8.4-12.5,21.4-17.7,35.2-17.7,30.7,0,49.5,23.8,49.5,54.9s-19.7,54-51.4,54-25.1-5.6-33.7-16c.3,6.5,0,13.2.1,19.6v34h-27.4V107.9h28.1ZM692.9,160.4c0-18.2-11.2-32.4-29.2-32.4s-28.3,12.8-28.3,32.4,11.5,32.8,29.2,32.8,28.3-15.3,28.3-32.8Z"/>
+<path d="M773.5,214.9c-10.3,0-17.7-2.3-22.6-7.7-5.2-5.8-7.6-15.2-7.6-29.3v-48.4h-15.6v-21.4h15.6v-29.8h27.4v29.8h24.2v21.4h-24.2v42.4c0,8.3.7,13.3,2.8,16.2,1.9,2.8,5,3.7,9.7,3.7s9.9-1.7,9.9-1.7l1.5,21.4c-1.3.4-9.5,3.5-21.2,3.5Z"/>
+<path d="M838.2,107.9l-.4,16.9h.6c4.1-11.2,14.5-18.8,25.7-18.8s11,1.9,11,1.9l-1.9,24h-1.3c-3-.9-7.8-1.3-11.5-1.3-8.2,0-14.7,3.4-18.4,10.2-2.8,5.1-3.9,12.3-3.9,20.3v51.4h-27.4v-104.6h27.4Z"/>
+</g>
+<path fill="#3CC5C5" fill-rule="evenodd" d="M165.4,260.1h-7.3c-12.9,0-24.3-6.7-30.6-17.9-6.3-11.2-6.2-24.4.5-35.5l8-13.4h-18c-14.2,0-26.9-7.4-33.9-19.8s-6.8-27.1.5-39.3l41-68.3c6.2-10.4,17.7-16.9,29.8-16.9h4.3c13.2,0,24.9,6.8,31.4,18.3,6.5,11.4,6.3,25-.5,36.3l-7.3,12.1h16.3c14.4,0,27.2,7.5,34.3,20,7.1,12.5,6.9,27.4-.5,39.7l-42,69.9c-5.4,9.1-15.4,14.7-26,14.7ZM155.3,65.1c-6.6,0-12.7,3.5-16.1,9.1l-41,68.3c-4.3,7.2-4.4,15.9-.3,23.2,4.1,7.3,11.6,11.7,20,11.7h19.7c5.4,0,10.5,2.9,13.1,7.7,2.7,4.7,2.6,10.5-.2,15.2l-8.9,14.8c-3.6,6-3.7,13.2-.2,19.4s9.7,9.7,16.7,9.7h7.3c5,0,9.7-2.7,12.3-6.9l42-69.9c4.4-7.3,4.5-16.1.3-23.6s-11.8-11.9-20.4-11.9h-21.7c-4.7,0-9-2.5-11.3-6.6-2.3-4.1-2.2-9.1.2-13.1h0l10-16.7c3.8-6.3,3.9-13.8.3-20.2-3.6-6.4-10.1-10.2-17.4-10.2h-4.3ZM180.4,120.3h0s0,0,0,0h0Z"/>
+</symbol><symbol id="lg-peptribe" viewBox="0 0 1366.61 766.41"><g id="Layer_1-2" fill="#0A0A0A"><path d="M162.17,247.72h-46.04s0,115.4,0,115.4H0s0-363.11,0-363.11h162.17c93.12,0,140.72,51.29,140.72,124.63,0,67.19-47.61,123.09-140.72,123.09ZM149.09,157.96c26.16,0,36.1-13.33,36.1-33.34,0-20-9.94-33.34-36.1-33.34h-32.96s0,66.67,0,66.67h32.96Z"/><path d="M568.74,90.78h-130.78s0,44.62,0,44.62h115.09s0,85.65,0,85.65h-115.09s0,51.29,0,51.29h130.78s0,90.78,0,90.78h-246.92s0-363.11,0-363.11h246.92s0,90.78,0,90.78Z"/><path d="M757.16,247.72h-46.04s0,115.4,0,115.4h-116.14s0-363.11,0-363.11h162.17c93.12,0,140.72,51.29,140.72,124.63,0,67.19-47.61,123.09-140.72,123.09ZM744.08,157.96c26.16,0,36.1-13.33,36.1-33.34,0-20-9.94-33.34-36.1-33.34h-32.96s0,66.67,0,66.67h32.96Z"/><path d="M2.78,406.65h302.85s0,89.43,0,89.43h-95.53s0,270.33,0,270.33h-112.81s0-270.33,0-270.33H2.78s0-89.43,0-89.43Z"/><path d="M495.67,406.65c90.45,0,136.69,51.83,136.69,117.89,0,47.26-26.42,87.4-77.75,104.17l78.25,137.71h-123.99s-67.58-129.07-67.58-129.07h-.51s0,129.07,0,129.07h-112.81s0-359.76,0-359.76h167.69ZM485.51,501.16h-44.72s0,60.98,0,60.98h44.72c21.34,0,32.52-9.15,32.52-30.49,0-18.29-11.18-30.49-32.52-30.49Z"/><path d="M660.31,406.65h112.81s0,359.76,0,359.76h-112.81s0-359.76,0-359.76Z"/><path d="M988.05,766.41h-188.52s0-359.76,0-359.76h183.44c71.65,0,117.89,31,117.89,93.5,0,43.19-24.9,72.66-60.47,81.81,44.21,10.67,68.6,45.73,68.6,85.88,0,63.01-42.68,98.58-120.94,98.58ZM956.04,496.08h-43.7s0,50.81,0,50.81h43.7c20.33,0,29.98-7.62,29.98-24.9,0-17.78-9.65-25.91-29.98-25.91ZM963.66,625.15h-51.32s0,50.81,0,50.81h51.32c20.33,0,29.98-7.11,29.98-24.9,0-17.28-9.65-25.91-29.98-25.91Z"/><path d="M1366.61,496.59h-127.04s0,44.21,0,44.21h111.79s0,84.86,0,84.86h-111.79s0,50.81,0,50.81h127.04s0,89.94,0,89.94h-239.84s0-359.76,0-359.76h239.84s0,89.94,0,89.94Z"/><path d="M731,342.35h14.21v3.94s-4.58,0-4.58,0l.06,16.47h-5.22s.12-16.47.12-16.47h-4.58v-3.94ZM748.58,342.35h6.73s5.57,14.33,5.57,14.33l5.86-14.33h6.38v20.42s-4.76,0-4.76,0l-.12-13.81-5.74,13.81h-3.54s-5.68-14.1-5.68-14.1v14.1s-4.7,0-4.7,0v-20.42Z"/></g></symbol><symbol id="lg-klabo" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="56" fill="#FF2E93"></rect>
+  <circle cx="100" cy="56" r="13" fill="#C8FF1A"></circle>
+  <circle cx="156" cy="56" r="13" fill="#C8FF1A"></circle>
+  <path d="M 64 92 H 96 V 142 L 156 92 H 196 L 130 152 L 200 212 H 156 L 96 162 V 212 H 64 Z" fill="#FFF9F0"></path>
+</symbol>
+</defs></svg>
+
+<header class="topbar">
+  <div class="tb-mark"><span class="tb-dot"></span><span class="tb-label"><b>SKRIBË</b> · Social link system</span></div>
+  <nav class="tabs" role="tablist" aria-label="Brand">
+    <button class="tab" role="tab" aria-selected="true"  data-tab="scriptr"  aria-controls="p-scriptr">Scriptr</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="peptribe" aria-controls="p-peptribe">PepTribe</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="klabo"    aria-controls="p-klabo">Klabo</button>
+  </nav>
+</header>
+
+<!-- ===================== SCRIPTR ===================== -->
+<section class="panel active" id="p-scriptr" role="tabpanel" aria-label="Scriptr">
+  <div class="eyebrow">Australia&rsquo;s first AI-integrated telehealth</div>
+  <div class="logo-wrap"><svg viewBox="0 0 939.2 307.3"><use href="#lg-scriptr"/></svg></div>
+  <h1 class="headline">Metabolic health &amp; peptides, <em>prescribed properly</em>.</h1>
+  <p class="subline">Specialist doctors backed by clinical AI. Follow Scriptr.</p>
+  <div class="grid">
+    <div class="card dev" aria-label="Scriptr Facebook — in development"><span class="tile"><svg><use href="#g-facebook"/></svg></span><span class="meta"><span class="plat">Facebook</span><span class="handle">In development</span></span><span class="badge">In development</span></div>
+    <a class="card" href="https://www.instagram.com/getscriptr/" target="_blank" rel="noopener noreferrer" aria-label="Scriptr on Instagram"><span class="tile"><svg><use href="#g-instagram"/></svg></span><span class="meta"><span class="plat">Instagram</span><span class="handle">@getscriptr</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@getscriptr" target="_blank" rel="noopener noreferrer" aria-label="Scriptr on TikTok"><span class="tile"><svg><use href="#g-tiktok"/></svg></span><span class="meta"><span class="plat">TikTok</span><span class="handle">@getscriptr</span></span></a>
+    <div class="card dev" aria-label="Scriptr YouTube — in development"><span class="tile"><svg><use href="#g-youtube"/></svg></span><span class="meta"><span class="plat">YouTube</span><span class="handle">In development</span></span><span class="badge">In development</span></div>
+    <a class="card" href="https://x.com/Getscriptr" target="_blank" rel="noopener noreferrer" aria-label="Scriptr on X"><span class="tile"><svg><use href="#g-x"/></svg></span><span class="meta"><span class="plat">X</span><span class="handle">@Getscriptr</span></span></a>
+  </div>
+
+  <div class="bottom">
+    <div class="access" id="acc-scriptr">
+      <div class="lk"><svg><use href="#i-lock"/></svg><span>Account passwords</span></div>
+      <div class="pwfield"><input type="password" class="access-input" id="ai-scriptr" placeholder="Password" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="ai-scriptr" aria-label="Show password"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></div>
+      <button class="loginbtn" type="button">Login</button>
+      <div class="err">Incorrect password</div>
+    </div>
+    <a class="folder" data-folder="scriptr" href="#" aria-label="Open the Scriptr folder">
+      <svg class="folder-svg" viewBox="0 0 180 180">
+        <path d="M36 30 H76 C80 30 82 32 84 36 L90 46 C92 48 94 48 96 48 H144 C152 48 158 54 158 62 V152 C158 160 152 166 144 166 H36 C28 166 22 160 22 152 V44 C22 36 28 30 36 30 Z" fill="#0E1014"/>
+        <rect x="22" y="50" width="136" height="116" rx="14" fill="#1A1D23"/>
+        <use href="#lg-scriptr" x="30" y="88" width="120" height="39"/>
+      </svg>
+      <span class="folder-cap"><b>Scriptr folder</b><small>AI videos &amp; assets</small></span>
+    </a>
+  </div>
+
+  <div class="vault" id="v-scriptr">
+    <div class="vhead"><h3>Scriptr · account passwords</h3><button class="vexport" type="button">Export copy</button><button class="relock" type="button">Lock</button></div>
+    <p class="vnote">Type each password to save it on this device.</p>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-instagram"/></svg></span><span class="rinfo"><div class="rname">Instagram</div><div class="rsub">@getscriptr · hello@scriptr.au</div></span><span class="pwbox"><input type="password" class="pw-store" data-key="scriptr.instagram" id="pw-sc-ig" placeholder="Not set" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="pw-sc-ig" aria-label="Show"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></span></div>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-tiktok"/></svg></span><span class="rinfo"><div class="rname">TikTok</div><div class="rsub">@getscriptr · hello@scriptr.au</div></span><span class="pwbox"><input type="password" class="pw-store" data-key="scriptr.tiktok" id="pw-sc-tt" placeholder="Not set" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="pw-sc-tt" aria-label="Show"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></span></div>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-x"/></svg></span><span class="rinfo"><div class="rname">X</div><div class="rsub">@Getscriptr · hello@scriptr.au</div></span><span class="pwbox"><input type="password" class="pw-store" data-key="scriptr.x" id="pw-sc-x" placeholder="Not set" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="pw-sc-x" aria-label="Show"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></span></div>
+  </div>
+  <div class="foot">AHPRA &middot; TGA &middot; Australian compounded</div>
+</section>
+
+<!-- ===================== PEPTRIBE ===================== -->
+<section class="panel" id="p-peptribe" role="tabpanel" aria-label="PepTribe">
+  <div class="eyebrow">Australian &middot; doctor-led &middot; compounded</div>
+  <div class="logo-wrap"><svg viewBox="0 0 1366.61 766.41"><use href="#lg-peptribe"/></svg></div>
+  <h1 class="headline">Move <u>forward</u>.</h1>
+  <p class="subline">Australian telehealth. Follow the tribe across every platform.</p>
+  <div class="grid">
+    <a class="card" href="https://www.facebook.com/peptribe.official" target="_blank" rel="noopener noreferrer" aria-label="PepTribe on Facebook"><span class="tile"><svg><use href="#g-facebook"/></svg></span><span class="meta"><span class="plat">Facebook</span><span class="handle">/peptribe.official</span></span></a>
+    <a class="card" href="https://www.instagram.com/pep_tribe/" target="_blank" rel="noopener noreferrer" aria-label="PepTribe on Instagram"><span class="tile"><svg><use href="#g-instagram"/></svg></span><span class="meta"><span class="plat">Instagram</span><span class="handle">@pep_tribe</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@peptribe" target="_blank" rel="noopener noreferrer" aria-label="PepTribe on TikTok"><span class="tile"><svg><use href="#g-tiktok"/></svg></span><span class="meta"><span class="plat">TikTok</span><span class="handle">@peptribe</span></span></a>
+    <a class="card" href="https://www.youtube.com/@Pep_Tribe" target="_blank" rel="noopener noreferrer" aria-label="PepTribe on YouTube"><span class="tile"><svg><use href="#g-youtube"/></svg></span><span class="meta"><span class="plat">YouTube</span><span class="handle">@Pep_Tribe</span></span></a>
+    <a class="card" href="https://x.com/PEPTRIBE_" target="_blank" rel="noopener noreferrer" aria-label="PepTribe on X"><span class="tile"><svg><use href="#g-x"/></svg></span><span class="meta"><span class="plat">X</span><span class="handle">@PEPTRIBE_</span></span></a>
+  </div>
+
+  <div class="bottom">
+    <div class="access" id="acc-peptribe">
+      <div class="lk"><svg><use href="#i-lock"/></svg><span>Account passwords</span></div>
+      <div class="pwfield"><input type="password" class="access-input" id="ai-peptribe" placeholder="Password" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="ai-peptribe" aria-label="Show password"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></div>
+      <button class="loginbtn" type="button">Login</button>
+      <div class="err">Incorrect password</div>
+    </div>
+    <a class="folder" data-folder="peptribe" href="#" aria-label="Open the PepTribe folder">
+      <svg class="folder-svg" viewBox="0 0 180 180">
+        <path d="M36 30 H76 C80 30 82 32 84 36 L90 46 C92 48 94 48 96 48 H144 C152 48 158 54 158 62 V152 C158 160 152 166 144 166 H36 C28 166 22 160 22 152 V44 C22 36 28 30 36 30 Z" fill="#D9B400"/>
+        <rect x="22" y="50" width="136" height="116" rx="14" fill="#FFE100"/>
+        <use href="#lg-peptribe" x="47" y="84" width="86" height="48"/>
+      </svg>
+      <span class="folder-cap"><b>PepTribe folder</b><small>AI videos &amp; assets</small></span>
+    </a>
+  </div>
+
+  <div class="vault" id="v-peptribe">
+    <div class="vhead"><h3>PepTribe · account passwords</h3><button class="vexport" type="button">Export copy</button><button class="relock" type="button">Lock</button></div>
+    <p class="vnote">Type each password to save it on this device.</p>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-facebook"/></svg></span><span class="rinfo"><div class="rname">Facebook</div><div class="rsub">/peptribe.official · via Shaun's FB</div></span><span class="pwnote"><svg><use href="#i-info"/></svg>Under Shaun&rsquo;s main Facebook account</span></div>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-instagram"/></svg></span><span class="rinfo"><div class="rname">Instagram</div><div class="rsub">@pep_tribe · ops@peptribe.com.au</div></span><span class="pwbox"><input type="password" class="pw-store" data-key="peptribe.instagram" id="pw-pt-ig" placeholder="Not set" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="pw-pt-ig" aria-label="Show"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></span></div>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-tiktok"/></svg></span><span class="rinfo"><div class="rname">TikTok</div><div class="rsub">@peptribe · ops@peptribe.com.au</div></span><span class="pwbox"><input type="password" class="pw-store" data-key="peptribe.tiktok" id="pw-pt-tt" placeholder="Not set" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="pw-pt-tt" aria-label="Show"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></span></div>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-youtube"/></svg></span><span class="rinfo"><div class="rname">YouTube</div><div class="rsub">@Pep_Tribe · ops@peptribe.com.au</div></span><span class="pwnote"><svg><use href="#i-info"/></svg>Under the main Google account</span></div>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-x"/></svg></span><span class="rinfo"><div class="rname">X</div><div class="rsub">@PEPTRIBE_ · ops@peptribe.com.au</div></span><span class="pwbox"><input type="password" class="pw-store" data-key="peptribe.x" id="pw-pt-x" placeholder="Not set" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="pw-pt-x" aria-label="Show"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></span></div>
+  </div>
+  <div class="foot">AHPRA doctors &middot; Australian pharmacy</div>
+</section>
+
+<!-- ===================== KLABO ===================== -->
+<section class="panel" id="p-klabo" role="tabpanel" aria-label="Klabo">
+  <div class="eyebrow">Aussie for collab</div>
+  <div class="logo-wrap"><span class="klabo-lockup"><span class="kmark"><svg viewBox="0 0 256 256"><use href="#lg-klabo"/></svg></span><span class="kword">Klabo</span></span></div>
+  <h1 class="headline">Pitch. Match. <span class="hi">Get paid.</span></h1>
+  <p class="subline">Made in Melbourne. Paid in aud. Find us here.</p>
+  <div class="grid">
+    <a class="card" href="https://www.facebook.com/profile.php?id=61588938335637" target="_blank" rel="noopener noreferrer" aria-label="Klabo on Facebook"><span class="tile"><svg><use href="#g-facebook"/></svg></span><span class="meta"><span class="plat">Facebook</span><span class="handle">Klabo</span></span></a>
+    <a class="card" href="https://www.instagram.com/letsklabo/" target="_blank" rel="noopener noreferrer" aria-label="Klabo on Instagram"><span class="tile"><svg><use href="#g-instagram"/></svg></span><span class="meta"><span class="plat">Instagram</span><span class="handle">@letsklabo</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@letsklabo" target="_blank" rel="noopener noreferrer" aria-label="Klabo on TikTok"><span class="tile"><svg><use href="#g-tiktok"/></svg></span><span class="meta"><span class="plat">TikTok</span><span class="handle">@letsklabo</span></span></a>
+    <div class="card dev" aria-label="Klabo YouTube — in development"><span class="tile"><svg><use href="#g-youtube"/></svg></span><span class="meta"><span class="plat">YouTube</span><span class="handle">In development</span></span><span class="badge">In development</span></div>
+    <a class="card" href="https://x.com/letsklabo" target="_blank" rel="noopener noreferrer" aria-label="Klabo on X"><span class="tile"><svg><use href="#g-x"/></svg></span><span class="meta"><span class="plat">X</span><span class="handle">@LetsKlabo</span></span></a>
+  </div>
+
+  <div class="bottom">
+    <div class="access" id="acc-klabo">
+      <div class="lk"><svg><use href="#i-lock"/></svg><span>Account passwords</span></div>
+      <div class="pwfield"><input type="password" class="access-input" id="ai-klabo" placeholder="Password" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="ai-klabo" aria-label="Show password"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></div>
+      <button class="loginbtn" type="button">Login</button>
+      <div class="err">Incorrect password</div>
+    </div>
+    <a class="folder" data-folder="klabo" href="#" aria-label="Open the Klabo folder">
+      <svg class="folder-svg" viewBox="0 0 180 180">
+        <path d="M36 30 H76 C80 30 82 32 84 36 L90 46 C92 48 94 48 96 48 H144 C152 48 158 54 158 62 V152 C158 160 152 166 144 166 H36 C28 166 22 160 22 152 V44 C22 36 28 30 36 30 Z" fill="#E21E80"/>
+        <rect x="22" y="50" width="136" height="116" rx="14" fill="#FF2E93"/>
+        <rect x="57" y="75" width="66" height="66" rx="16" fill="#FFF6EC"/>
+        <use href="#lg-klabo" x="64" y="82" width="52" height="52"/>
+      </svg>
+      <span class="folder-cap"><b>Klabo folder</b><small>AI videos &amp; assets</small></span>
+    </a>
+  </div>
+
+  <div class="vault" id="v-klabo">
+    <div class="vhead"><h3>Klabo · account passwords</h3><button class="vexport" type="button">Export copy</button><button class="relock" type="button">Lock</button></div>
+    <p class="vnote">Type each password to save it on this device.</p>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-facebook"/></svg></span><span class="rinfo"><div class="rname">Facebook</div><div class="rsub">Klabo · via Shaun's FB</div></span><span class="pwnote"><svg><use href="#i-info"/></svg>Under Shaun&rsquo;s main Facebook account</span></div>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-instagram"/></svg></span><span class="rinfo"><div class="rname">Instagram</div><div class="rsub">@letsklabo · hello@klabo.com.au</div></span><span class="pwbox"><input type="password" class="pw-store" data-key="klabo.instagram" id="pw-kl-ig" placeholder="Not set" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="pw-kl-ig" aria-label="Show"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></span></div>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-tiktok"/></svg></span><span class="rinfo"><div class="rname">TikTok</div><div class="rsub">@letsklabo · hello@klabo.com.au</div></span><span class="pwbox"><input type="password" class="pw-store" data-key="klabo.tiktok" id="pw-kl-tt" placeholder="Not set" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="pw-kl-tt" aria-label="Show"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></span></div>
+    <div class="pwrow"><span class="rico"><svg><use href="#g-x"/></svg></span><span class="rinfo"><div class="rname">X</div><div class="rsub">@LetsKlabo · shaun@klabo.com.au</div></span><span class="pwbox"><input type="password" class="pw-store" data-key="klabo.x" id="pw-kl-x" placeholder="Not set" autocomplete="off" spellcheck="false"><button class="eyebtn" type="button" data-target="pw-kl-x" aria-label="Show"><svg class="ic-off"><use href="#i-eyeoff"/></svg><svg class="ic-on"><use href="#i-eye"/></svg></button></span></div>
+  </div>
+  <div class="foot">AIMCO &middot; ACCC &middot; Made in Melbourne &middot; Paid in AUD</div>
+</section>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+  function go(name){tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===name?'true':'false');});panels.forEach(function(p){p.classList.toggle('active',p.id==='p-'+name);});document.body.setAttribute('data-active',name);}
+  tabs.forEach(function(t){t.addEventListener('click',function(){go(t.dataset.tab);location.hash=t.dataset.tab;});});
+  function fromHash(){var h=(location.hash||'').replace('#','');if(['scriptr','peptribe','klabo'].indexOf(h)>-1)go(h);}
+  window.addEventListener('hashchange',fromHash);fromHash();
+
+  document.querySelectorAll('.eyebtn').forEach(function(b){b.addEventListener('click',function(){var inp=document.getElementById(b.dataset.target);if(!inp)return;var reveal=inp.type==='password';inp.type=reveal?'text':'password';b.classList.toggle('show',reveal);});});
+
+  document.querySelectorAll('.pw-store').forEach(function(inp){var k='ptv.'+inp.dataset.key,v=localStorage.getItem(k);if(v!==null)inp.value=v;inp.addEventListener('input',function(){localStorage.setItem(k,inp.value);});});
+
+  var KEY='Mingka';
+  function setUnlocked(on){document.querySelectorAll('.access').forEach(function(a){a.style.display=on?'none':'block';});document.querySelectorAll('.vault').forEach(function(v){v.classList.toggle('open',on);});}
+  document.querySelectorAll('.access').forEach(function(a){var inp=a.querySelector('.access-input'),btn=a.querySelector('.loginbtn');function submit(){if(inp.value===KEY){a.classList.remove('bad');setUnlocked(true);}else{a.classList.add('bad');setTimeout(function(){a.classList.remove('bad');},500);}}btn.addEventListener('click',submit);inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submit();}});});
+  document.querySelectorAll('.relock').forEach(function(b){b.addEventListener('click',function(){setUnlocked(false);document.querySelectorAll('.access-input').forEach(function(i){i.value='';});});});
+
+  // folder links — placeholders until cloud links are wired
+  document.querySelectorAll('.folder').forEach(function(f){f.addEventListener('click',function(e){var h=f.getAttribute('href');if(!h||h==='#'){e.preventDefault();}});});
+
+  // export a portable copy — bakes the typed passwords into the downloaded file so it works on any Mac
+  function exportPortable(){
+    var active=document.body.getAttribute('data-active')||'scriptr';
+    var fv=document.querySelector('.vault'); var wasOpen=fv&&fv.classList.contains('open');
+    document.querySelectorAll('.pw-store, .access-input').forEach(function(i){i.type='password';});
+    document.querySelectorAll('.eyebtn').forEach(function(b){b.classList.remove('show');});
+    document.querySelectorAll('.access-input').forEach(function(i){i.value='';i.removeAttribute('value');});
+    setUnlocked(false); go('scriptr');
+    document.querySelectorAll('.pw-store').forEach(function(i){ if(i.value){i.setAttribute('value',i.value);} else {i.removeAttribute('value');} });
+    var src='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    document.querySelectorAll('.pw-store').forEach(function(i){i.removeAttribute('value');});
+    go(active); if(wasOpen) setUnlocked(true);
+    var blob=new Blob([src],{type:'text/html;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download='Skribe-Social-Links.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+  }
+  document.querySelectorAll('.vexport').forEach(function(b){b.addEventListener('click',exportPortable);});
+})();
+</script>
+</body>
+</html>
